@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Palette: warm paper + ink, one sun-yellow accent, hairlines, square corners */
+:root {
+  --cream: #fefbf6;
+  --paper: #fffce0;
+  --sand: #ede8e4;
+  --sun: #ffec88;
+  --ink: #252324;
+  --coal: #1a1a1a;
+  --night: #252324;
+  --smoke: #929191;
+  --ok: #2f6b3f;
+  --bad: #9f3a32;
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--cream);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sand);
+  --muted-foreground: #5c5958;
+  --accent: var(--sun);
+  --accent-foreground: var(--ink);
+  --destructive: var(--bad);
+  --border: #25232426;
+  --input: #25232426;
+  --ring: var(--ink);
+  --radius: 0px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
+  --color-coal: var(--coal);
+  --color-night: var(--night);
+  --color-smoke: var(--smoke);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-heading: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: var(--sun);
+    color: var(--ink);
+  }
+}
+
+/* Marching dashes on the fund-flow connectors */
+@keyframes march {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.flow-line {
+  stroke-dasharray: 3 5;
+  animation: march 1.2s linear infinite;
+}
+.flow-line.hot {
+  stroke: var(--sun);
+  stroke-dasharray: 6 4;
+  animation-duration: 0.4s;
+}
+
+@keyframes blip {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.blip {
+  animation: blip 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line, .blip { animation: none; }
+}
